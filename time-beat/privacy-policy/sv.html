@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0">
+<title>Integritetspolicy – Time Beat</title>
+<meta name="description" content="Integritetspolicy – Time Beat">
+<style>
+  :root {
+    --accent: #00704A;
+    --accent-dark: #00553A;
+    --bg: #F6F5F1;
+    --card: #FFFFFF;
+    --text: #24262B;
+    --muted: #8C8F96;
+    --border: #ECEBE6;
+    --code-bg: #EFEEE9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 2rem 1rem 4rem;
+    text-align: start;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 2.25rem; }
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  header .meta {
+    color: var(--muted);
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .lead {
+    margin: 0 0 1.5rem;
+    font-size: 0.98rem;
+    color: var(--text);
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.1rem;
+    text-align: start;
+  }
+  h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 0.7rem;
+    line-height: 1.45;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.1rem 0 0.5rem;
+    line-height: 1.4;
+  }
+  p { margin: 0.55rem 0; }
+  p:first-of-type { margin-top: 0; }
+  ul, ol { padding-inline-start: 1.25rem; margin: 0.55rem 0; }
+  li { margin-bottom: 0.35rem; }
+  li:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+  code {
+    background: var(--code-bg);
+    border-radius: 5px;
+    padding: 0.1em 0.35em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    direction: ltr;
+    unicode-bidi: embed;
+    word-break: break-all;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.65rem;
+    text-align: start;
+    vertical-align: top;
+  }
+  th { background: var(--code-bg); font-weight: 700; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .ltr { direction: ltr; unicode-bidi: embed; }
+  .doc-header {
+    text-align: center;
+    margin: 2.6rem 0 1.5rem;
+  }
+  .doc-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .doc-header .meta {
+    color: var(--muted);
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .doc-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 1.6rem 0;
+  }
+  hr.divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2.2rem 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    margin-top: 2rem;
+    line-height: 1.7;
+  }
+  @media (max-width: 480px) {
+    body { padding: 1.5rem 0.85rem 3rem; }
+    section { padding: 1.2rem 1.1rem; border-radius: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.05rem; }
+    .doc-title { font-size: 1.25rem; }
+    table { font-size: 0.86rem; }
+    th, td { padding: 0.4rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Integritetspolicy</h1>
+  <p class="meta">Senast uppdaterad: maj 2026</p>
+</header>
+<section>
+<h2>1. Inledning</h2>
+<p>Tack för att du använder den här appen (”Appen”). Vi värnar starkt om din integritet. Denna integritetspolicy förklarar hur vi samlar in, använder, lagrar och delar dina personuppgifter när du använder Appen.</p>
+</section>
+<section>
+<h2>2. Information vi samlar in</h2>
+<h3>1) Spelprestandadata</h3>
+<ul><li>Avvikelsetid: skillnaden mellan tidpunkten då du trycker på stoppknappen och måltiden (9,9 sekunder) för varje spel, mätt med fyra decimaler i sekunder, inklusive både positiva och negativa värden.</li><li>Speltidsstämplar: den registrerade sluttiden för varje spel.</li><li>Bedömningsinformation: betyg som genereras utifrån din avvikelse (Perfect / Master / Expert / Good / Miss) och om du nådde den perfekta avvikelsetröskeln (Perfect Hit).</li></ul>
+<h3>2) Enhetsinformation</h3>
+<ul><li>Enhetsmodell (t.ex. iPhone 15 Pro): används för att analysera prestanda på olika enheter.</li><li>Operativsystemversion (t.ex. iOS 18.0): används för kompatibilitetsanalys och användningsstatistik.</li><li>Unikt enhets-ID: ett systemgenererat UUID som lagras lokalt och används för att identifiera samma enhet mellan spelsessioner. Det laddas inte upp till servern om du inte väljer att skicka in en poäng till topplistan.</li></ul>
+<h3>3) Information du tillhandahåller frivilligt</h3>
+<ul><li>Smeknamn: valfritt, som du kan fylla i när du skickar in en poäng till topplistan. Om det lämnas tomt visar systemet ”Anonymous”. Ditt smeknamn skickas tillsammans med poängdatan till topplistans server.</li></ul>
+<h3>4) Appinställningar (endast lagrade lokalt)</h3>
+<ul><li>Status för ljudeffektsreglaget</li><li>Status för haptisk återkoppling</li><li>Språkinställning</li><li>Första startdatum</li></ul>
+<p>Dessa inställningar lagras endast på din enhet och laddas inte upp till någon server.</p>
+</section>
+<section>
+<h2>3. Hur vi använder din information</h2>
+<ol><li>Kärnfunktionalitet: beräkna och visa din tidsavvikelse och ge betygsåterkoppling för spelet.</li><li>Lokal datalagring: spara din spelhistorik på din enhet med hjälp av Core Data.</li><li>Topplistetjänst: med ditt samtycke skicka spelresultat (avvikelse, betyg, smeknamn, enhetsmodell, systemversion) till molntopplistans server så att du och andra kan ta del av dem.</li><li>Enhetsidentifiering: använda det lokala UUID:t som din identitetsmarkör för att skilja poster mellan enheter.</li><li>Produktförbättring: analysera anonymiserad statistik för att optimera användarupplevelsen.</li></ol>
+</section>
+<section>
+<h2>4. Uttalande om ljudfunktionen</h2>
+<p>Denna App använder följande ljudrelaterade tekniker:</p>
+<table><thead><tr><th>Teknik</th><th>Syfte</th><th>Krävs mikrofontillstånd</th></tr></thead><tbody><tr><td>AVAudioSession</td><td>Konfigurera ljudsessionen och möjliggöra samexistens med andra ljudappar (mixläge)</td><td>Nej</td></tr><tr><td>AVAudioEngine / AVAudioPlayerNode</td><td>Spela upp ljudeffekter i appen (nedräkning, hjärtslag, stopp, perfekt träff, felmeddelanden)</td><td>Nej</td></tr><tr><td>CoreHaptics</td><td>Ge haptisk återkoppling (vibration)</td><td>Nej</td></tr></tbody></table>
+<p>Viktigt meddelande: Denna App använder inte mikrofonen och samlar inte in några ljudindata. Allt ljud spelas upp från ljudfiler i appen, och inget mikrofontillstånd krävs.</p>
+<p>I App Stores behörighetsdeklaration är det ljudtillstånd som denna App deklarerar begränsat till hantering av systemets ljudsession och omfattar inte mikrofoninspelning. Appen spelar endast upp inbyggda ljudeffekter och kommer inte åt eller spelar in användarens ljudindata.</p>
+</section>
+<section>
+<h2>5. Delning och utlämnande av information</h2>
+<p>Vi säljer, hyr ut eller delar inte dina personuppgifter med tredje part.</p>
+<p>Det enda undantaget är att när du väljer att skicka in en poäng till topplistan, överförs dina speldata till vår molnserver (Supabase). Serverleverantören följer tillämpliga dataskyddsbestämmelser och vi har vidtagit rimliga åtgärder för att säkerställa säkerheten för dina data.</p>
+</section>
+<section>
+<h2>6. Datalagring och bevarande</h2>
+<ul><li>Lokala data: din spelhistorik lagras permanent på din enhet. Du kan rensa historiken i appens inställningar.</li><li>Molndata: topplistans poäng lagras på Supabase-servern och bevaras utifrån en daglig insändningsgräns. Poäng som överskrider gränsen skickas inte in, men det påverkar inte dina lokala poster.</li><li>Datarensning: när antalet lokala poster överstiger 1 000 raderar systemet automatiskt de äldsta posterna för att frigöra lagringsutrymme.</li></ul>
+</section>
+<section>
+<h2>7. Dina rättigheter</h2>
+<p>Enligt tillämplig dataskyddslagstiftning har du följande rättigheter:</p>
+<ol><li>Rätt till tillgång: när som helst granska dina personuppgifter som genereras i Appen.</li><li>Rätt till rättelse: rätta felaktig information (som ett smeknamn).</li><li>Rätt till radering: begära radering av dina poängposter.</li><li>Rätt att återkalla samtycke: du kan när som helst välja att inte skicka in poäng till topplistan, vilket inte påverkar din fortsatta användning av Appens kärnfunktioner.</li><li>Rätt att göra invändningar: om du anser att vår behandling av personuppgifter är olämplig kan du invända mot den.</li></ol>
+<p>För att utöva ovanstående rättigheter, kontakta oss på <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
+</section>
+<section>
+<h2>8. Datasäkerhet</h2>
+<p>Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda dina personuppgifter, inklusive:</p>
+<ul><li>Användning av HTTPS för att kryptera all nätverksöverföring</li><li>Implementering av säkerhet på radnivå (RLS) på servern för att begränsa dataåtkomst</li><li>Kryptering av lokal datalagring</li></ul>
+<p>Vi kan dock inte garantera absolut säkerhet för internetöverföring. Förvara dina personuppgifter på ett säkert sätt.</p>
+</section>
+<section>
+<h2>9. Skydd av minderåriga</h2>
+<p>Denna App riktar sig till användare i alla åldrar. För minderåriga användare rekommenderar vi att Appen används under överinseende av en vårdnadshavare. Vi samlar inte medvetet in personuppgifter från minderåriga. Om vi upptäcker insamling av information om en minderårig utan föräldrarnas samtycke raderar vi den så snart som möjligt.</p>
+</section>
+<section>
+<h2>10. Uppdateringar av policyn</h2>
+<p>Vi kan uppdatera denna integritetspolicy då och då. Uppdaterade policyer meddelas i Appen eller på annat lämpligt sätt. Vi rekommenderar att du regelbundet granskar denna policy för att förstå hur vi skyddar din information.</p>
+</section>
+<section>
+<h2>11. Kontakta oss</h2>
+<p>Om du har frågor, kommentarer eller förslag om denna integritetspolicy, eller vill utöva dina datarättigheter, kontakta oss via:</p>
+<ul><li>E-post: <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a></li></ul>
+<p>Vi svarar så snart som möjligt efter att ha mottagit din begäran.</p>
+</section>
+<p class="doc-note">Denna integritetspolicy träder i kraft från och med publiceringsdatumet. Tack för ditt förtroende och stöd.</p>
+<hr class="divider">
+<header class="doc-header">
+  <h2 class="doc-title">Användarvillkor och användarbeteende</h2>
+  <p class="meta">Senast uppdaterad: oktober 2026</p>
+</header>
+<p class="lead">Dessa användarvillkor reglerar din användning av denna App, inklusive funktionerna för användargenererat innehåll. Genom att använda Appen och dess globala topplista godkänner du dessa villkor.</p>
+<section>
+<h2>1. Användargenererat innehåll (smeknamn)</h2>
+<p>Det enda användargenererade innehållet i denna App är det valfria offentliga smeknamn som visas i den globala topplistan.</p>
+<p>Du godkänner att inte använda ett smeknamn som innehåller något av följande:</p>
+<ul><li>Trakasserier, hot, förolämpningar eller personliga angrepp</li><li>Hatspråk, rasism, sexism eller diskriminering av något slag</li><li>Sexuellt, obscent, pornografiskt eller våldsamt innehåll</li><li>Svordomar eller vulgära ord</li><li>Spam, reklam, kommersiell marknadsföring, webbadresser, e-postadresser eller kontaktuppgifter</li><li>Utge sig för att vara en annan person eller organisation</li><li>Innehåll som är olagligt eller kränker andras rättigheter</li></ul>
+<p>Ett smeknamn måste vara 1–12 tecken långt och får endast innehålla bokstäver, siffror, understreck och mellanslag.</p>
+</section>
+<section>
+<h2>2. Automatisk innehållsfiltrering</h2>
+<p>Varje smeknamn kontrolleras både av Appen och servern mot teckenregler och en flerspråkig lista över svordomar. Smeknamn som bryter mot reglerna avvisas och visas aldrig på topplistan.</p>
+</section>
+<section>
+<h2>3. Rapportering av stötande innehåll</h2>
+<p>Om du ser ett stötande smeknamn på topplistan:</p>
+<ol><li>Tryck och håll på spelarens rad (du kan inte rapportera din egen rad).</li><li>Tryck på ”Rapportera spelare” och välj en anledning (missbruk eller trakasserier, spam eller reklam, sexuellt innehåll, hat eller diskriminering eller annat).</li></ol>
+<p>Rapporter är begränsade till 20 per enhet och dag, och dubbletter slås samman. Vi granskar varje rapport och kan ta bort stötande innehåll och spelare. Du kan också kontakta oss på <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
+</section>
+<section>
+<h2>4. Blockera spelare</h2>
+<p>Tryck och håll på en rad i topplistan och tryck på ”Blockera spelare” för att dölja spelaren från topplistan på den här enheten. Blockeringen gäller endast den här enheten och kan ångras när som helst.</p>
+</section>
+<section>
+<h2>5. Verkställighet</h2>
+<p>Vi kan, efter eget gottfinnande och utan föregående meddelande, avvisa smeknamn, ta bort poster från topplistan eller tillfälligt eller permanent stänga av spelare som bryter mot dessa villkor. Avstängda spelare kan inte skicka in poäng, och deras befintliga poster utesluts från alla topplistor.</p>
+</section>
+<section>
+<h2>6. Meddelande om tredje part (Apple)</h2>
+<p>Denna App innehåller användargenererat innehåll. Apple har inga skyldigheter eller ansvar när det gäller sådant användargenererat innehåll. Vid oenighet eller oro kring användargenererat innehåll kan användare kontakta Apple på <a class="ltr" href="https://www.apple.com/legal/internet-services/itunes/">https://www.apple.com/legal/internet-services/itunes/</a>.</p>
+</section>
+<section>
+<h2>7. Kontakt</h2>
+<p>För frågor om dessa villkor eller modereringsbeslut, kontakta oss på <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
+<p>Dessa villkor träder i kraft från och med publiceringsdatumet.</p>
+</section>
+<footer>
+  Time Beat
+</footer>
+</main>
+</body>
+</html>
