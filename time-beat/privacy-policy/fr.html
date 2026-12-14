@@ -160,16 +160,16 @@
 <h3>1) Données de performance de jeu</h3>
 <ul><li>Temps d'écart : la différence entre le moment où vous appuyez sur le bouton d'arrêt et le temps cible (9,9 secondes) pour chaque partie, mesurée à quatre décimales près en secondes, y compris les valeurs positives et négatives.</li><li>Horodatages des parties : l'heure d'achèvement enregistrée pour chaque partie.</li><li>Informations de classement : les notes générées en fonction de votre écart (Perfect / Master / Expert / Good / Miss) et si vous avez atteint le seuil d'écart parfait (Perfect Hit).</li></ul>
 <h3>2) Informations sur l'appareil</h3>
-<ul><li>Modèle de l'appareil (par ex. iPhone 15 Pro) : utilisé pour analyser les performances sur différents appareils.</li><li>Version du système d'exploitation (par ex. iOS 18.0) : utilisée pour l'analyse de compatibilité et les statistiques d'utilisation.</li><li>Identifiant unique de l'appareil : un UUID généré par le système et stocké localement, utilisé pour identifier le même appareil entre les sessions de jeu. Il n'est pas téléversé sur le serveur, sauf si vous choisissez de soumettre un score au classement.</li></ul>
-<h3>3) Informations que vous fournissez volontairement</h3>
-<ul><li>Pseudo : facultatif, que vous pouvez renseigner lorsque vous soumettez un score au classement. S'il est laissé vide, le système affiche « Anonymous ». Votre pseudo est soumis avec les données du score au serveur du classement.</li></ul>
+<ul><li>Type d'appareil (iPhone) : utilisé pour analyser les performances selon les différents types d'appareils.</li><li>Version du système d'exploitation (par ex. iOS 18.0) : utilisée pour l'analyse de compatibilité et les statistiques d'utilisation.</li><li>Identifiant unique de l'appareil : un UUID généré par le système et stocké localement, utilisé pour identifier le même appareil entre les sessions de jeu. Il n'est téléversé que lorsque l'envoi des scores est activé et que vous soumettez un score ; il sert alors à identifier votre entrée au classement et à appliquer la limite d'envoi quotidienne.</li></ul>
+<h3>3) Pseudo</h3>
+<ul><li>Pseudo : un pseudo de la forme « Player_xxxx » est attribué par défaut, et vous pouvez le modifier à tout moment dans les réglages. Un pseudo doit contenir entre 1 et 12 caractères et ne peut inclure que des lettres, des chiffres, des traits de soulignement et des espaces. Lorsque l'envoi des scores est activé, votre pseudo est transmis avec les données du score au serveur du classement.</li></ul>
 <h3>4) Préférences de l'App (stockées localement uniquement)</h3>
 <ul><li>État de l'activation des effets sonores</li><li>État de l'activation du retour haptique</li><li>Préférence de langue</li><li>Date du premier lancement</li></ul>
 <p>Ces réglages sont stockés uniquement sur votre appareil et ne sont téléversés vers aucun serveur.</p>
 </section>
 <section>
 <h2>3. Comment nous utilisons vos informations</h2>
-<ol><li>Fonctionnalité principale : calculer et afficher votre écart de temps et fournir un retour de classement sur le jeu.</li><li>Stockage local des données : enregistrer vos résultats historiques sur votre appareil à l'aide de Core Data.</li><li>Service de classement : avec votre consentement, soumettre les résultats du jeu (écart, note, pseudo, modèle d'appareil, version du système) au serveur de classement dans le cloud pour que vous et d'autres puissiez les consulter.</li><li>Identification de l'appareil : utiliser l'UUID local comme marqueur d'identité pour distinguer les enregistrements entre appareils.</li><li>Amélioration du produit : analyser des statistiques anonymisées pour optimiser l'expérience utilisateur.</li></ol>
+<ol><li>Fonctionnalité principale : calculer et afficher votre écart de temps et fournir un retour de classement sur le jeu.</li><li>Stockage local des données : enregistrer vos résultats historiques sur votre appareil à l'aide de Core Data.</li><li>Service de classement : l'envoi des scores est activé par défaut ; les résultats du jeu (écart, note, pseudo, type d'appareil, version du système) sont soumis au serveur de classement dans le cloud afin que vous et d'autres puissiez les consulter. Vous pouvez le désactiver à tout moment dans Réglages → Confidentialité et données ; vos scores sont alors enregistrés uniquement sur votre appareil.</li><li>Identification de l'appareil : l'UUID local sert d'identifiant pour votre entrée au classement et à appliquer la limite d'envoi quotidienne.</li><li>Amélioration du produit : analyser des statistiques anonymisées pour optimiser l'expérience utilisateur.</li></ol>
 </section>
 <section>
 <h2>4. Déclaration sur la fonction audio</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Partage et divulgation des informations</h2>
 <p>Nous ne vendons, ne louons et ne partageons pas vos informations personnelles avec des tiers.</p>
-<p>La seule exception est que, lorsque vous choisissez de soumettre un score au classement, vos données de jeu sont transmises à notre serveur cloud (Supabase). Le fournisseur du serveur respecte les réglementations applicables en matière de protection des données, et nous avons pris des mesures raisonnables pour assurer la sécurité de vos données.</p>
+<p>La seule exception est l'envoi des scores : lorsque l'envoi est activé, vos données de jeu sont transmises à notre serveur cloud (Supabase). Vous pouvez désactiver l'envoi à tout moment dans Réglages → Confidentialité et données. Le fournisseur du serveur respecte les réglementations applicables en matière de protection des données, et nous avons pris des mesures raisonnables pour assurer la sécurité de vos données.</p>
 </section>
 <section>
 <h2>6. Stockage et conservation des données</h2>
-<ul><li>Données locales : votre historique de jeu est stocké de façon permanente sur votre appareil. Vous pouvez effacer votre historique dans les réglages de l'App.</li><li>Données cloud : les scores du classement sont stockés sur le serveur Supabase et conservés selon une limite d'envoi quotidienne. Les scores dépassant la limite ne sont pas soumis, mais cela n'affecte pas vos enregistrements locaux.</li><li>Nettoyage des données : lorsque le nombre d'enregistrements locaux dépasse 1 000, le système supprime automatiquement les enregistrements les plus anciens pour libérer de l'espace de stockage.</li></ul>
+<ul><li>Données locales : votre historique de jeu est stocké sur votre appareil et conservé jusqu'à ce que vous effaciez votre historique dans l'App ou que le nombre d'enregistrements locaux dépasse 1 000.</li><li>Données cloud : les scores du classement sont stockés sur le serveur Supabase et conservés jusqu'à ce que vous effaciez votre historique ou que nous les supprimions dans le cadre de nos opérations. Ils ne sont pas conservés selon un quota d'envoi quotidien.</li><li>Nettoyage des données : lorsque le nombre d'enregistrements locaux dépasse 1 000, le système supprime automatiquement les enregistrements les plus anciens pour libérer de l'espace de stockage.</li></ul>
 </section>
 <section>
 <h2>7. Vos droits</h2>
 <p>Conformément aux lois applicables en matière de protection des données, vous disposez des droits suivants :</p>
-<ol><li>Droit d'accès : consulter à tout moment vos données personnelles générées dans l'App.</li><li>Droit de rectification : corriger des informations inexactes (comme un pseudo).</li><li>Droit à l'effacement : demander la suppression de vos enregistrements de scores.</li><li>Droit de retirer votre consentement : vous pouvez à tout moment choisir de ne pas soumettre de scores au classement, sans que cela n'affecte votre utilisation continue des fonctions principales de l'App.</li><li>Droit d'opposition : si vous estimez que notre traitement des informations personnelles est inapproprié, vous pouvez vous y opposer.</li></ol>
+<ol><li>Droit d'accès : consulter à tout moment vos données personnelles générées dans l'App.</li><li>Droit de rectification : corriger des informations inexactes (comme un pseudo).</li><li>Droit à l'effacement : vous pouvez supprimer directement vos enregistrements de scores locaux et côté serveur dans l'App via Réglages → Confidentialité et données → Effacer l'historique, ou nous contacter pour en demander la suppression.</li><li>Droit de retirer votre consentement : vous pouvez désactiver l'envoi des scores à tout moment dans Réglages → Confidentialité et données. Vos scores seront alors enregistrés uniquement sur votre appareil, sans affecter votre utilisation continue des fonctions principales de l'App.</li><li>Droit d'opposition : si vous estimez que notre traitement des informations personnelles est inapproprié, vous pouvez vous y opposer.</li></ol>
 <p>Pour exercer les droits ci-dessus, veuillez nous contacter à <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Sécurité des données</h2>
 <p>Nous prenons des mesures techniques et organisationnelles raisonnables pour protéger vos informations personnelles, notamment :</p>
-<ul><li>Utilisation de HTTPS pour chiffrer toutes les transmissions réseau</li><li>Mise en œuvre d'une sécurité au niveau des lignes (RLS) sur le serveur pour restreindre l'accès aux données</li><li>Chiffrement du stockage local des données</li></ul>
+<ul><li>Utilisation de HTTPS pour chiffrer toutes les transmissions réseau</li><li>Mise en œuvre d'une sécurité au niveau des lignes (RLS) sur le serveur pour restreindre l'accès aux données</li><li>Recours à la protection des données de l'appareil iOS (comme le code d'accès et le chiffrement au niveau du système) pour les données locales ; l'App n'applique pas de chiffrement supplémentaire au niveau applicatif</li></ul>
 <p>Toutefois, nous ne pouvons pas garantir une sécurité absolue des transmissions sur Internet. Veuillez conserver vos informations personnelles en lieu sûr.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">Les présentes conditions d'utilisation régissent votre utilisation de cette App, y compris ses fonctionnalités de contenu généré par les utilisateurs. En utilisant l'App et son classement mondial, vous acceptez ces conditions.</p>
 <section>
 <h2>1. Contenu généré par les utilisateurs (pseudos)</h2>
-<p>Le seul contenu généré par les utilisateurs dans cette App est le pseudo public facultatif affiché dans le classement mondial.</p>
+<p>Le seul contenu généré par les utilisateurs dans cette App est le pseudo public affiché dans le classement mondial. Un pseudo de la forme « Player_xxxx » est attribué automatiquement par défaut et peut être modifié dans les réglages.</p>
 <p>Vous acceptez de ne pas utiliser de pseudo contenant l'un des éléments suivants :</p>
 <ul><li>Harcèlement, menaces, insultes ou attaques personnelles</li><li>Discours de haine, racisme, sexisme ou toute forme de discrimination</li><li>Contenu sexuel, obscène, pornographique ou violent</li><li>Grossièretés ou termes vulgaires</li><li>Spam, publicité, promotion commerciale, URL, adresses e-mail ou coordonnées</li><li>Usurpation de l'identité d'une autre personne ou organisation</li><li>Tout contenu illégal ou portant atteinte aux droits d'autrui</li></ul>
 <p>Un pseudo doit contenir entre 1 et 12 caractères et ne peut inclure que des lettres, des chiffres, des traits de soulignement et des espaces.</p>

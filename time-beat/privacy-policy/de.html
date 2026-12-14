@@ -160,16 +160,16 @@
 <h3>1) Spielleistungsdaten</h3>
 <ul><li>Abweichungszeit: Die Differenz zwischen dem Zeitpunkt, an dem Sie auf die Stopp-Taste tippen, und der Zielzeit (9,9 Sekunden) für jedes Spiel, mit vier Nachkommastellen in Sekunden, einschließlich positiver und negativer Werte.</li><li>Spielzeitstempel: Der Zeitpunkt, zu dem jedes Spiel abgeschlossen wurde.</li><li>Bewertungsinformationen: Bewertungen basierend auf Ihrer Abweichung (Perfect / Master / Expert / Good / Miss) und ob Sie die perfekte Abweichung getroffen haben (Perfect Hit).</li></ul>
 <h3>2) Geräteinformationen</h3>
-<ul><li>Gerätemodell (z. B. iPhone 15 Pro): Wird zur Analyse der Leistung auf verschiedenen Geräten verwendet.</li><li>Betriebssystemversion (z. B. iOS 18.0): Wird für Kompatibilitätsanalysen und statistische Auswertungen verwendet.</li><li>Eindeutiger Geräteidentifikator: Eine lokal gespeicherte, vom System automatisch erzeugte UUID, die verwendet wird, um dasselbe Gerät über verschiedene Spielsitzungen hinweg zu identifizieren. Sie wird nicht auf den Server hochgeladen, außer Sie entscheiden sich dafür, eine Punktzahl auf die Rangliste zu senden.</li></ul>
-<h3>3) Informationen, die Sie freiwillig bereitstellen</h3>
-<ul><li>Spitzname: Optional, kann beim Senden einer Punktzahl an die Rangliste eingegeben werden. Wenn leer gelassen, zeigt das System „Anonymous“ an. Ihr Spitzname wird zusammen mit den Bewertungsdaten an den Ranglistenserver übermittelt.</li></ul>
+<ul><li>Gerätetyp (iPhone): Wird zur Analyse der Leistung auf verschiedenen Gerätetypen verwendet.</li><li>Betriebssystemversion (z. B. iOS 18.0): Wird für Kompatibilitätsanalysen und statistische Auswertungen verwendet.</li><li>Eindeutiger Geräteidentifikator: Eine lokal gespeicherte, vom System automatisch erzeugte UUID, die verwendet wird, um dasselbe Gerät über verschiedene Spielsitzungen hinweg zu identifizieren. Sie wird nur hochgeladen, wenn das Hochladen von Punktzahlen aktiviert ist und Sie eine Punktzahl senden; dort dient sie zur Identifizierung Ihres Ranglisteneintrags und zur Durchsetzung des täglichen Übermittlungslimits.</li></ul>
+<h3>3) Spitzname</h3>
+<ul><li>Spitzname: Standardmäßig wird ein Spitzname in der Form „Player_xxxx“ vergeben, den Sie jederzeit in den Einstellungen ändern können. Der Spitzname muss 1–12 Zeichen lang sein und darf nur Buchstaben, Zahlen, Unterstriche und Leerzeichen enthalten. Wenn das Hochladen von Punktzahlen aktiviert ist, wird Ihr Spitzname zusammen mit den Punktzahldaten an den Ranglistenserver übermittelt.</li></ul>
 <h3>4) App-Einstellungen (nur lokal gespeichert)</h3>
 <ul><li>Status der Soundeffekte</li><li>Status der haptischen Rückmeldung</li><li>Spracheinstellung</li><li>Datum des ersten Starts</li></ul>
 <p>Diese Einstellungen werden nur auf Ihrem Gerät gespeichert und nicht an Server übertragen.</p>
 </section>
 <section>
 <h2>3. Wie wir Ihre Informationen verwenden</h2>
-<ol><li>Kernfunktionalität: Berechnung und Anzeige Ihrer Zeitabweichung und Bereitstellung von Spielbewertungsfeedback.</li><li>Lokale Datenspeicherung: Speichern Ihrer Spielhistorie auf Ihrem Gerät mit Core Data.</li><li>Ranglistenservice: Mit Ihrer Zustimmung werden Spielresultate (Abweichung, Bewertung, Spitzname, Gerätemodell, Systemversion) an den Cloud-Ranglistenserver übermittelt, damit Sie und andere darauf Bezug nehmen können.</li><li>Geräteidentifikation: Verwendung der lokalen UUID als Identifikationsmerkmal, um Aufzeichnungen auf verschiedenen Geräten zu unterscheiden.</li><li>Produktverbesserung: Analyse anonymisierter Statistiken zur Optimierung der Benutzererfahrung.</li></ol>
+<ol><li>Kernfunktionalität: Berechnung und Anzeige Ihrer Zeitabweichung und Bereitstellung von Spielbewertungsfeedback.</li><li>Lokale Datenspeicherung: Speichern Ihrer Spielhistorie auf Ihrem Gerät mit Core Data.</li><li>Ranglistenservice: Das Hochladen von Punktzahlen ist standardmäßig aktiviert, und Spielergebnisse (Abweichung, Bewertung, Spitzname, Gerätetyp, Systemversion) werden an den Cloud-Ranglistenserver übermittelt, damit Sie und andere sie einsehen können. Sie können dies jederzeit unter Einstellungen → Datenschutz &amp; Daten deaktivieren; danach werden Ihre Punktzahlen nur auf Ihrem Gerät gespeichert.</li><li>Geräteidentifikation: Die lokale UUID dient als Kennung für Ihren Ranglisteneintrag und zur Durchsetzung des täglichen Übermittlungslimits.</li><li>Produktverbesserung: Analyse anonymisierter Statistiken zur Optimierung der Benutzererfahrung.</li></ol>
 </section>
 <section>
 <h2>4. Audio-Funktionshinweis</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Informationenaustausch und Offenlegung</h2>
 <p>Wir verkaufen, vermieten oder teilen Ihre personenbezogenen Daten nicht mit Dritten.</p>
-<p>Die einzige Ausnahme besteht darin, dass Ihre Spieldaten an unseren Cloud-Server (Supabase) übertragen werden, wenn Sie sich dafür entscheiden, eine Punktzahl an die Rangliste zu senden. Der Serveranbieter erfüllt die geltenden Datenschutzbestimmungen, und wir haben angemessene Maßnahmen ergriffen, um die Sicherheit Ihrer Daten zu gewährleisten.</p>
+<p>Die einzige Ausnahme ist das Hochladen von Punktzahlen: Wenn das Hochladen aktiviert ist, werden Ihre Spieldaten an unseren Cloud-Server (Supabase) übertragen. Sie können das Hochladen jederzeit unter Einstellungen → Datenschutz &amp; Daten deaktivieren. Der Serveranbieter erfüllt die geltenden Datenschutzbestimmungen, und wir haben angemessene Maßnahmen ergriffen, um die Sicherheit Ihrer Daten zu gewährleisten.</p>
 </section>
 <section>
 <h2>6. Datenspeicherung und Aufbewahrung</h2>
-<ul><li>Lokale Daten: Ihre Spielhistorie wird dauerhaft auf Ihrem Gerät gespeichert. Sie können den Verlauf über die App-Einstellungen löschen.</li><li>Cloud-Daten: Ranglistenpunkte werden auf dem Supabase-Server gespeichert und je nach täglichem Übermittlungslimit aufbewahrt. Punktzahlen, die das Limit überschreiten, werden nicht übermittelt, beeinflussen aber Ihre lokalen Einträge nicht.</li><li>Datenbereinigung: Wenn die Anzahl der lokalen Einträge 1.000 überschreitet, entfernt das System automatisch die ältesten Einträge, um Speicherplatz freizugeben.</li></ul>
+<ul><li>Lokale Daten: Ihre Spielhistorie wird auf Ihrem Gerät gespeichert und bleibt erhalten, bis Sie den Verlauf in der App löschen oder die Anzahl der lokalen Einträge 1.000 überschreitet.</li><li>Cloud-Daten: Ranglistenpunkte werden auf dem Supabase-Server gespeichert und bleiben erhalten, bis Sie Ihren Verlauf löschen oder wir sie im laufenden Betrieb löschen. Sie werden nicht nach einem täglichen Übermittlungskontingent aufbewahrt.</li><li>Datenbereinigung: Wenn die Anzahl der lokalen Einträge 1.000 überschreitet, entfernt das System automatisch die ältesten Einträge, um Speicherplatz freizugeben.</li></ul>
 </section>
 <section>
 <h2>7. Ihre Rechte</h2>
 <p>Nach geltendem Datenschutzrecht haben Sie folgende Rechte:</p>
-<ol><li>Auskunftsrecht: Sie können Ihre in der App erzeugten personenbezogenen Daten jederzeit einsehen.</li><li>Recht auf Berichtigung: Korrektur unrichtiger Informationen (z. B. Spitzname).</li><li>Recht auf Löschung: Bitte um Löschung Ihrer Spielpunktzahlen.</li><li>Widerrufsrecht: Sie können jederzeit entscheiden, keine Punktzahlen an die Rangliste zu senden. Dies hat keine Auswirkungen auf die weitere Nutzung der Kernfunktionen der App.</li><li>Widerspruchsrecht: Wenn Sie der Ansicht sind, dass wir personenbezogene Daten in unangemessener Weise verarbeiten, können Sie Widerspruch einlegen.</li></ol>
+<ol><li>Auskunftsrecht: Sie können Ihre in der App erzeugten personenbezogenen Daten jederzeit einsehen.</li><li>Recht auf Berichtigung: Korrektur unrichtiger Informationen (z. B. Spitzname).</li><li>Recht auf Löschung: Sie können Ihre lokalen und serverseitigen Punktzahldatensätze direkt in der App unter Einstellungen → Datenschutz &amp; Daten → Verlauf löschen entfernen oder uns bitten, sie zu löschen.</li><li>Widerrufsrecht: Sie können das Hochladen von Punktzahlen jederzeit unter Einstellungen → Datenschutz &amp; Daten deaktivieren. Ihre Punktzahlen werden dann nur auf Ihrem Gerät gespeichert, was die weitere Nutzung der Kernfunktionen der App nicht beeinträchtigt.</li><li>Widerspruchsrecht: Wenn Sie der Ansicht sind, dass wir personenbezogene Daten in unangemessener Weise verarbeiten, können Sie Widerspruch einlegen.</li></ol>
 <p>Um diese Rechte auszuüben, kontaktieren Sie uns bitte unter <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Datensicherheit</h2>
 <p>Wir treffen angemessene technische und organisatorische Maßnahmen zum Schutz Ihrer personenbezogenen Daten, unter anderem:</p>
-<ul><li>Verwendung von HTTPS zur Verschlüsselung aller Netzübertragungen</li><li>Implementierung von Zeilenebenen-Sicherheit (RLS) auf dem Server, um den Datenzugriff zu begrenzen</li><li>Verschlüsselung der lokalen Datenspeicherung</li></ul>
+<ul><li>Verwendung von HTTPS zur Verschlüsselung aller Netzübertragungen</li><li>Implementierung von Zeilenebenen-Sicherheit (RLS) auf dem Server, um den Datenzugriff zu begrenzen</li><li>Vertrauen auf den iOS-Gerätedatenschutz (z. B. Gerätecode und systemweite Verschlüsselung) für lokale Daten; die App nimmt keine zusätzliche Verschlüsselung auf Anwendungsebene vor</li></ul>
 <p>Wir können jedoch keine absolute Sicherheit für Internetübertragungen garantieren. Bitte bewahren Sie Ihre persönlichen Informationen sorgfältig auf.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">Diese Nutzungsbedingungen regeln Ihre Nutzung dieser App, einschließlich der Funktionen für nutzergenerierte Inhalte. Durch die Nutzung der App und der weltweiten Bestenliste stimmen Sie diesen Bedingungen zu.</p>
 <section>
 <h2>1. Nutzergenerierte Inhalte (Spitznamen)</h2>
-<p>Der einzige nutzergenerierte Inhalt in dieser App ist der optionale öffentliche Spitzname, der in der weltweiten Bestenliste angezeigt wird.</p>
+<p>Der einzige nutzergenerierte Inhalt in dieser App ist der öffentliche Spitzname, der in der weltweiten Bestenliste angezeigt wird. Standardmäßig wird automatisch ein Spitzname in der Form „Player_xxxx“ vergeben, der in den Einstellungen geändert werden kann.</p>
 <p>Sie verpflichten sich, keinen Spitznamen zu verwenden, der Folgendes enthält:</p>
 <ul><li>Belästigung, Bedrohung, Beleidigung oder persönliche Angriffe</li><li>Hassrede, Rassismus, Sexismus oder jegliche Form von Diskriminierung</li><li>Sexuelle, obszöne, pornografische oder gewalttätige Inhalte</li><li>Schimpfwörter oder vulgäre Ausdrücke</li><li>Spam, Werbung, kommerzielle Werbung, URLs, E-Mail-Adressen oder Kontaktdaten</li><li>Identitätsnachahmung einer anderen Person oder Organisation</li><li>Jegliche illegalen oder die Rechte Dritter verletzenden Inhalte</li></ul>
 <p>Der Spitzname muss 1–12 Zeichen lang sein und darf nur Buchstaben, Zahlen, Unterstriche und Leerzeichen enthalten.</p>

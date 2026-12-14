@@ -160,16 +160,16 @@
 <h3>1) Spillytelsesdata</h3>
 <ul><li>Avvikstid: forskjellen mellom tidspunktet du trykker på stoppknappen, og måltiden (9,9 sekunder) for hvert spill, målt med fire desimaler i sekunder, inkludert både positive og negative verdier.</li><li>Spilltidsstempler: det registrerte fullføringstidspunktet for hvert spill.</li><li>Vurderingsinformasjon: vurderinger generert basert på avviket ditt (Perfect / Master / Expert / Good / Miss) og om du traff den perfekte avviksterskelen (Perfect Hit).</li></ul>
 <h3>2) Enhetsinformasjon</h3>
-<ul><li>Enhetsmodell (f.eks. iPhone 15 Pro): brukes til å analysere ytelsen på ulike enheter.</li><li>Operativsystemversjon (f.eks. iOS 18.0): brukes til kompatibilitetsanalyse og bruksstatistikk.</li><li>Unik enhetsidentifikator: en systemgenerert UUID som lagres lokalt, og som brukes til å identifisere samme enhet på tvers av spillsesjoner. Den lastes ikke opp til serveren med mindre du velger å sende inn en poengsum til ledertavlen.</li></ul>
-<h3>3) Opplysninger du frivillig gir</h3>
-<ul><li>Kallenavn: valgfritt, som du kan fylle ut når du sender inn en poengsum til ledertavlen. Hvis det står tomt, viser systemet «Anonymous». Kallenavnet ditt sendes sammen med poengsumdataene til ledertavlens server.</li></ul>
+<ul><li>Enhetstype (iPhone): brukes til å analysere ytelsen på ulike enhetstyper.</li><li>Operativsystemversjon (f.eks. iOS 18.0): brukes til kompatibilitetsanalyse og bruksstatistikk.</li><li>Unik enhetsidentifikator: en systemgenerert UUID som lagres lokalt, og som brukes til å identifisere samme enhet på tvers av spillsesjoner. Den lastes bare opp når opplasting av poengsummer er slått på og du sender inn en poengsum; da brukes den til å identifisere ledertavleoppføringen din og til å håndheve den daglige innsendingsgrensen.</li></ul>
+<h3>3) Kallenavn</h3>
+<ul><li>Kallenavn: som standard tildeles et kallenavn i formen «Player_xxxx», som du når som helst kan endre i innstillingene. Et kallenavn må være 1–12 tegn langt og kan bare inneholde bokstaver, tall, understreker og mellomrom. Når opplasting av poengsummer er slått på, sendes kallenavnet ditt sammen med poengsumdataene til ledertavlens server.</li></ul>
 <h3>4) Appinnstillinger (kun lagret lokalt)</h3>
 <ul><li>Status for lydeffektbryter</li><li>Status for haptisk tilbakemelding</li><li>Språkpreferanse</li><li>Første oppstartsdato</li></ul>
 <p>Disse innstillingene lagres bare på enheten din og lastes ikke opp til noen server.</p>
 </section>
 <section>
 <h2>3. Hvordan vi bruker opplysningene dine</h2>
-<ol><li>Kjernefunksjonalitet: beregne og vise tidsavviket ditt og gi vurderingstilbakemelding for spillet.</li><li>Lokal datalagring: lagre spillhistorikken din på enheten ved hjelp av Core Data.</li><li>Ledertavltjeneste: med ditt samtykke sende spillresultater (avvik, vurdering, kallenavn, enhetsmodell, systemversjon) til skyledertavlens server slik at du og andre kan se dem.</li><li>Enhetsidentifikasjon: bruke den lokale UUID-en som identitetsmarkør for å skille poster mellom enheter.</li><li>Produktforbedring: analysere anonymiserte statistikker for å optimalisere brukeropplevelsen.</li></ol>
+<ol><li>Kjernefunksjonalitet: beregne og vise tidsavviket ditt og gi vurderingstilbakemelding for spillet.</li><li>Lokal datalagring: lagre spillhistorikken din på enheten ved hjelp av Core Data.</li><li>Ledertavltjeneste: opplasting av poengsummer er slått på som standard, og spillresultater (avvik, vurdering, kallenavn, enhetstype, systemversjon) sendes til skyledertavlens server slik at du og andre kan se dem. Du kan slå dette av når som helst under Innstillinger → Personvern og data; deretter lagres poengsummene dine bare på enheten.</li><li>Enhetsidentifikasjon: den lokale UUID-en fungerer som identifikator for ledertavleoppføringen din og brukes til å håndheve den daglige innsendingsgrensen.</li><li>Produktforbedring: analysere anonymiserte statistikker for å optimalisere brukeropplevelsen.</li></ol>
 </section>
 <section>
 <h2>4. Erklæring om lydfunksjon</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Deling og utlevering av opplysninger</h2>
 <p>Vi selger, leier ut eller deler ikke personopplysningene dine med tredjeparter.</p>
-<p>Det eneste unntaket er at når du velger å sende inn en poengsum til ledertavlen, overføres spilldataene dine til vår skyserver (Supabase). Serverleverandøren overholder gjeldende personvernregler, og vi har iverksatt rimelige tiltak for å sikre dataene dine.</p>
+<p>Det eneste unntaket er opplasting av poengsummer: når opplasting er slått på, overføres spilldataene dine til vår skyserver (Supabase). Du kan slå av opplasting når som helst under Innstillinger → Personvern og data. Serverleverandøren overholder gjeldende personvernregler, og vi har iverksatt rimelige tiltak for å sikre dataene dine.</p>
 </section>
 <section>
 <h2>6. Datalagring og oppbevaring</h2>
-<ul><li>Lokale data: spillhistorikken din lagres permanent på enheten din. Du kan slette historikken i appinnstillingene.</li><li>Skydata: ledertavlens poengsummer lagres på Supabase-serveren og oppbevares basert på en daglig innsendingsgrense. Poengsummer som overskrider grensen, sendes ikke inn, men dette påvirker ikke de lokale postene dine.</li><li>Datarydding: når antallet lokale poster overstiger 1 000, sletter systemet automatisk de eldste postene for å frigjøre lagringsplass.</li></ul>
+<ul><li>Lokale data: spillhistorikken din lagres på enheten og beholdes til du sletter historikken i appen, eller til antallet lokale poster overstiger 1 000.</li><li>Skydata: ledertavlens poengsummer lagres på Supabase-serveren og beholdes til du sletter historikken, eller til vi sletter dem som ledd i driften. De oppbevares ikke basert på en daglig innsendingskvote.</li><li>Datarydding: når antallet lokale poster overstiger 1 000, sletter systemet automatisk de eldste postene for å frigjøre lagringsplass.</li></ul>
 </section>
 <section>
 <h2>7. Dine rettigheter</h2>
 <p>I henhold til gjeldende personvernlovgivning har du følgende rettigheter:</p>
-<ol><li>Innsynsrett: se personopplysningene dine som genereres i Appen, når som helst.</li><li>Retting: rette unøyaktige opplysninger (som et kallenavn).</li><li>Sletting: be om sletting av spillpoengsummene dine.</li><li>Retten til å trekke tilbake samtykke: du kan når som helst velge å ikke sende inn poengsummer til ledertavlen, og dette påvirker ikke din fortsatte bruk av Appens kjernefunksjoner.</li><li>Retten til å protestere: hvis du mener at vår behandling av personopplysninger er uhensiktsmessig, kan du protestere.</li></ol>
+<ol><li>Innsynsrett: se personopplysningene dine som genereres i Appen, når som helst.</li><li>Retting: rette unøyaktige opplysninger (som et kallenavn).</li><li>Sletting: du kan slette lokale og serverbaserte poengsumoppføringer direkte i appen via Innstillinger → Personvern og data → Slett historikk, eller kontakte oss for å be om sletting.</li><li>Retten til å trekke tilbake samtykke: du kan slå av opplasting av poengsummer når som helst under Innstillinger → Personvern og data. Poengsummene dine lagres da bare på enheten, og dette påvirker ikke din fortsatte bruk av Appens kjernefunksjoner.</li><li>Retten til å protestere: hvis du mener at vår behandling av personopplysninger er uhensiktsmessig, kan du protestere.</li></ol>
 <p>For å utøve rettighetene ovenfor, kontakt oss på <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Datasikkerhet</h2>
 <p>Vi iverksetter rimelige tekniske og organisatoriske tiltak for å beskytte personopplysningene dine, inkludert:</p>
-<ul><li>Bruk av HTTPS for å kryptere all nettverksoverføring</li><li>Implementering av sikkerhet på radnivå (RLS) på serveren for å begrense datatilgang</li><li>Kryptering av lokal datalagring</li></ul>
+<ul><li>Bruk av HTTPS for å kryptere all nettverksoverføring</li><li>Implementering av sikkerhet på radnivå (RLS) på serveren for å begrense datatilgang</li><li>Baserer seg på iOS-enhetens databeskyttelse (som enhetskode og systemomfattende kryptering) for lokale data; appen bruker ikke ytterligere kryptering på applikasjonsnivå</li></ul>
 <p>Vi kan imidlertid ikke garantere absolutt sikkerhet for internett-overføring. Oppbevar personopplysningene dine trygt.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">Disse tjenestevilkårene regulerer din bruk av denne Appen, inkludert funksjonene for brukergenerert innhold. Ved å bruke Appen og dens globale ledertavle godtar du disse vilkårene.</p>
 <section>
 <h2>1. Brukergenerert innhold (kallenavn)</h2>
-<p>Det eneste brukergenererte innholdet i denne Appen er det valgfrie offentlige kallenavnet som vises på den globale ledertavlen.</p>
+<p>Det eneste brukergenererte innholdet i denne Appen er det offentlige kallenavnet som vises på den globale ledertavlen. Som standard tildeles automatisk et kallenavn i formen «Player_xxxx», som kan endres i innstillingene.</p>
 <p>Du godtar å ikke bruke et kallenavn som inneholder noe av følgende:</p>
 <ul><li>Trakassering, trusler, fornærmelser eller personangrep</li><li>Hatprat, rasisme, sexisme eller diskriminering av noe slag</li><li>Seksuelt, obskønt, pornografisk eller voldelig innhold</li><li>Banning eller vulgære ord</li><li>Spam, reklame, kommersiell markedsføring, nettadresser, e-postadresser eller kontaktinformasjon</li><li>Etterligning av en annen person eller organisasjon</li><li>Ethvert innhold som er ulovlig eller krenker andres rettigheter</li></ul>
 <p>Et kallenavn må være 1–12 tegn langt og kan bare inneholde bokstaver, tall, understreker og mellomrom.</p>

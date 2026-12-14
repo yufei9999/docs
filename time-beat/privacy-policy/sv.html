@@ -160,16 +160,16 @@
 <h3>1) Spelprestandadata</h3>
 <ul><li>Avvikelsetid: skillnaden mellan tidpunkten då du trycker på stoppknappen och måltiden (9,9 sekunder) för varje spel, mätt med fyra decimaler i sekunder, inklusive både positiva och negativa värden.</li><li>Speltidsstämplar: den registrerade sluttiden för varje spel.</li><li>Bedömningsinformation: betyg som genereras utifrån din avvikelse (Perfect / Master / Expert / Good / Miss) och om du nådde den perfekta avvikelsetröskeln (Perfect Hit).</li></ul>
 <h3>2) Enhetsinformation</h3>
-<ul><li>Enhetsmodell (t.ex. iPhone 15 Pro): används för att analysera prestanda på olika enheter.</li><li>Operativsystemversion (t.ex. iOS 18.0): används för kompatibilitetsanalys och användningsstatistik.</li><li>Unikt enhets-ID: ett systemgenererat UUID som lagras lokalt och används för att identifiera samma enhet mellan spelsessioner. Det laddas inte upp till servern om du inte väljer att skicka in en poäng till topplistan.</li></ul>
-<h3>3) Information du tillhandahåller frivilligt</h3>
-<ul><li>Smeknamn: valfritt, som du kan fylla i när du skickar in en poäng till topplistan. Om det lämnas tomt visar systemet ”Anonymous”. Ditt smeknamn skickas tillsammans med poängdatan till topplistans server.</li></ul>
+<ul><li>Enhetstyp (iPhone): används för att analysera prestanda på olika enhetstyper.</li><li>Operativsystemversion (t.ex. iOS 18.0): används för kompatibilitetsanalys och användningsstatistik.</li><li>Unikt enhets-ID: ett systemgenererat UUID som lagras lokalt och används för att identifiera samma enhet mellan spelsessioner. Det laddas endast upp när uppladdning av poäng är aktiverad och du skickar in en poäng; det används då för att identifiera din post på topplistan och för att tillämpa den dagliga insändningsgränsen.</li></ul>
+<h3>3) Smeknamn</h3>
+<ul><li>Smeknamn: som standard tilldelas ett smeknamn i formen ”Player_xxxx”, som du när som helst kan ändra i inställningarna. Ett smeknamn måste vara 1–12 tecken långt och får endast innehålla bokstäver, siffror, understreck och mellanslag. När uppladdning av poäng är aktiverad skickas ditt smeknamn tillsammans med poängdatan till topplistans server.</li></ul>
 <h3>4) Appinställningar (endast lagrade lokalt)</h3>
 <ul><li>Status för ljudeffektsreglaget</li><li>Status för haptisk återkoppling</li><li>Språkinställning</li><li>Första startdatum</li></ul>
 <p>Dessa inställningar lagras endast på din enhet och laddas inte upp till någon server.</p>
 </section>
 <section>
 <h2>3. Hur vi använder din information</h2>
-<ol><li>Kärnfunktionalitet: beräkna och visa din tidsavvikelse och ge betygsåterkoppling för spelet.</li><li>Lokal datalagring: spara din spelhistorik på din enhet med hjälp av Core Data.</li><li>Topplistetjänst: med ditt samtycke skicka spelresultat (avvikelse, betyg, smeknamn, enhetsmodell, systemversion) till molntopplistans server så att du och andra kan ta del av dem.</li><li>Enhetsidentifiering: använda det lokala UUID:t som din identitetsmarkör för att skilja poster mellan enheter.</li><li>Produktförbättring: analysera anonymiserad statistik för att optimera användarupplevelsen.</li></ol>
+<ol><li>Kärnfunktionalitet: beräkna och visa din tidsavvikelse och ge betygsåterkoppling för spelet.</li><li>Lokal datalagring: spara din spelhistorik på din enhet med hjälp av Core Data.</li><li>Topplistetjänst: uppladdning av poäng är aktiverad som standard, och spelresultat (avvikelse, betyg, smeknamn, enhetstyp, systemversion) skickas till molntopplistans server så att du och andra kan ta del av dem. Du kan stänga av detta när som helst under Inställningar → Integritet och data; därefter sparas dina poäng endast på din enhet.</li><li>Enhetsidentifiering: det lokala UUID:t fungerar som identifierare för din post på topplistan och används för att tillämpa den dagliga insändningsgränsen.</li><li>Produktförbättring: analysera anonymiserad statistik för att optimera användarupplevelsen.</li></ol>
 </section>
 <section>
 <h2>4. Uttalande om ljudfunktionen</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Delning och utlämnande av information</h2>
 <p>Vi säljer, hyr ut eller delar inte dina personuppgifter med tredje part.</p>
-<p>Det enda undantaget är att när du väljer att skicka in en poäng till topplistan, överförs dina speldata till vår molnserver (Supabase). Serverleverantören följer tillämpliga dataskyddsbestämmelser och vi har vidtagit rimliga åtgärder för att säkerställa säkerheten för dina data.</p>
+<p>Det enda undantaget är uppladdning av poäng: när uppladdning är aktiverad överförs dina speldata till vår molnserver (Supabase). Du kan stänga av uppladdningen när som helst under Inställningar → Integritet och data. Serverleverantören följer tillämpliga dataskyddsbestämmelser och vi har vidtagit rimliga åtgärder för att säkerställa säkerheten för dina data.</p>
 </section>
 <section>
 <h2>6. Datalagring och bevarande</h2>
-<ul><li>Lokala data: din spelhistorik lagras permanent på din enhet. Du kan rensa historiken i appens inställningar.</li><li>Molndata: topplistans poäng lagras på Supabase-servern och bevaras utifrån en daglig insändningsgräns. Poäng som överskrider gränsen skickas inte in, men det påverkar inte dina lokala poster.</li><li>Datarensning: när antalet lokala poster överstiger 1 000 raderar systemet automatiskt de äldsta posterna för att frigöra lagringsutrymme.</li></ul>
+<ul><li>Lokala data: din spelhistorik lagras på din enhet och bevaras tills du rensar historiken i appen eller tills antalet lokala poster överstiger 1 000.</li><li>Molndata: topplistans poäng lagras på Supabase-servern och bevaras tills du rensar historiken eller tills vi raderar dem i samband med driften. De bevaras inte utifrån en daglig insändningskvot.</li><li>Datarensning: när antalet lokala poster överstiger 1 000 raderar systemet automatiskt de äldsta posterna för att frigöra lagringsutrymme.</li></ul>
 </section>
 <section>
 <h2>7. Dina rättigheter</h2>
 <p>Enligt tillämplig dataskyddslagstiftning har du följande rättigheter:</p>
-<ol><li>Rätt till tillgång: när som helst granska dina personuppgifter som genereras i Appen.</li><li>Rätt till rättelse: rätta felaktig information (som ett smeknamn).</li><li>Rätt till radering: begära radering av dina poängposter.</li><li>Rätt att återkalla samtycke: du kan när som helst välja att inte skicka in poäng till topplistan, vilket inte påverkar din fortsatta användning av Appens kärnfunktioner.</li><li>Rätt att göra invändningar: om du anser att vår behandling av personuppgifter är olämplig kan du invända mot den.</li></ol>
+<ol><li>Rätt till tillgång: när som helst granska dina personuppgifter som genereras i Appen.</li><li>Rätt till rättelse: rätta felaktig information (som ett smeknamn).</li><li>Rätt till radering: du kan radera dina lokala och serverbaserade poängposter direkt i appen via Inställningar → Integritet och data → Rensa historik, eller kontakta oss för att begära radering.</li><li>Rätt att återkalla samtycke: du kan stänga av uppladdning av poäng när som helst under Inställningar → Integritet och data. Dina poäng sparas då endast på din enhet, vilket inte påverkar din fortsatta användning av Appens kärnfunktioner.</li><li>Rätt att göra invändningar: om du anser att vår behandling av personuppgifter är olämplig kan du invända mot den.</li></ol>
 <p>För att utöva ovanstående rättigheter, kontakta oss på <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Datasäkerhet</h2>
 <p>Vi vidtar rimliga tekniska och organisatoriska åtgärder för att skydda dina personuppgifter, inklusive:</p>
-<ul><li>Användning av HTTPS för att kryptera all nätverksöverföring</li><li>Implementering av säkerhet på radnivå (RLS) på servern för att begränsa dataåtkomst</li><li>Kryptering av lokal datalagring</li></ul>
+<ul><li>Användning av HTTPS för att kryptera all nätverksöverföring</li><li>Implementering av säkerhet på radnivå (RLS) på servern för att begränsa dataåtkomst</li><li>Förlitar sig på iOS-enhetens dataskydd (såsom enhetskod och systemövergripande kryptering) för lokala data; appen tillämpar ingen ytterligare kryptering på applikationsnivå</li></ul>
 <p>Vi kan dock inte garantera absolut säkerhet för internetöverföring. Förvara dina personuppgifter på ett säkert sätt.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">Dessa användarvillkor reglerar din användning av denna App, inklusive funktionerna för användargenererat innehåll. Genom att använda Appen och dess globala topplista godkänner du dessa villkor.</p>
 <section>
 <h2>1. Användargenererat innehåll (smeknamn)</h2>
-<p>Det enda användargenererade innehållet i denna App är det valfria offentliga smeknamn som visas i den globala topplistan.</p>
+<p>Det enda användargenererade innehållet i denna App är det offentliga smeknamn som visas i den globala topplistan. Som standard tilldelas automatiskt ett smeknamn i formen ”Player_xxxx”, som kan ändras i inställningarna.</p>
 <p>Du godkänner att inte använda ett smeknamn som innehåller något av följande:</p>
 <ul><li>Trakasserier, hot, förolämpningar eller personliga angrepp</li><li>Hatspråk, rasism, sexism eller diskriminering av något slag</li><li>Sexuellt, obscent, pornografiskt eller våldsamt innehåll</li><li>Svordomar eller vulgära ord</li><li>Spam, reklam, kommersiell marknadsföring, webbadresser, e-postadresser eller kontaktuppgifter</li><li>Utge sig för att vara en annan person eller organisation</li><li>Innehåll som är olagligt eller kränker andras rättigheter</li></ul>
 <p>Ett smeknamn måste vara 1–12 tecken långt och får endast innehålla bokstäver, siffror, understreck och mellanslag.</p>

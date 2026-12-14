@@ -160,16 +160,16 @@
 <h3>1) Gameplay Performance Data</h3>
 <ul><li>Deviation time: the difference between the time you tap the stop button and the target time (9.9 seconds) for each game, measured to four decimal places in seconds, including both positive and negative values.</li><li>Game timestamps: the completion time recorded for each game.</li><li>Rating information: ratings generated based on your deviation (Perfect / Master / Expert / Good / Miss) and whether you hit the perfect deviation threshold (Perfect Hit).</li></ul>
 <h3>2) Device Information</h3>
-<ul><li>Device model (e.g., iPhone 15 Pro): used to analyze performance across different devices.</li><li>Operating system version (e.g., iOS 18.0): used for compatibility analysis and usage statistics.</li><li>Unique device identifier: a system-generated UUID stored locally, used to identify the same device across game sessions. It is not uploaded to the server unless you choose to submit a score to the leaderboard.</li></ul>
-<h3>3) Information You Provide Voluntarily</h3>
-<ul><li>Nickname: optional, which you may fill in when submitting a score to the leaderboard. If left empty, the system will display “Anonymous.” Your nickname is submitted together with the score data to the leaderboard server.</li></ul>
+<ul><li>Device type (iPhone): used to analyze performance across different device types.</li><li>Operating system version (e.g., iOS 18.0): used for compatibility analysis and usage statistics.</li><li>Unique device identifier: a system-generated UUID stored locally, used to identify the same device across game sessions. It is uploaded only when score upload is enabled and you submit a score; it is used to identify your leaderboard entry and to enforce the daily submission limit.</li></ul>
+<h3>3) Nickname</h3>
+<ul><li>Nickname: a nickname in the form “Player_xxxx” is assigned by default, and you can change it at any time in Settings. A nickname must be 1–12 characters long and may contain letters, numbers, underscores, and spaces only. When score upload is enabled, your nickname is submitted together with your score data to the leaderboard server.</li></ul>
 <h3>4) App Preferences (Stored Locally Only)</h3>
 <ul><li>Sound effect toggle status</li><li>Haptic feedback toggle status</li><li>Language preference</li><li>First launch date</li></ul>
 <p>These settings are stored only on your device and are not uploaded to any server.</p>
 </section>
 <section>
 <h2>3. How We Use Your Information</h2>
-<ol><li>Core functionality: calculate and display your timing deviation and provide gameplay rating feedback.</li><li>Local data storage: save your historical game results on your device using Core Data.</li><li>Leaderboard service: with your consent, submit game results (deviation, rating, nickname, device model, system version) to the cloud leaderboard server for you and others to reference.</li><li>Device identification: use the local UUID as your identity marker to distinguish records across devices.</li><li>Product improvement: analyze anonymized statistics to optimize the user experience.</li></ol>
+<ol><li>Core functionality: calculate and display your timing deviation and provide gameplay rating feedback.</li><li>Local data storage: save your historical game results on your device using Core Data.</li><li>Leaderboard service: score upload is enabled by default, and game results (deviation, rating, nickname, device type, system version) are submitted to the cloud leaderboard server for you and others to view. You can turn this off at any time in Settings → Privacy &amp; Data, after which your scores are saved only on your device.</li><li>Device identification: the local UUID serves as the identifier for your leaderboard entry and is used to enforce the daily submission limit.</li><li>Product improvement: analyze anonymized statistics to optimize the user experience.</li></ol>
 </section>
 <section>
 <h2>4. Audio Function Statement</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Information Sharing and Disclosure</h2>
 <p>We will not sell, rent, or share your personal information with any third party.</p>
-<p>The only exception is that when you choose to submit a score to the leaderboard, your game data will be transmitted to our cloud server (Supabase). The server provider complies with applicable data protection regulations, and we have taken reasonable measures to ensure the security of your data.</p>
+<p>The only exception is score upload: when upload is enabled, your game data is transmitted to our cloud server (Supabase). You can turn upload off at any time in Settings → Privacy &amp; Data. The server provider complies with applicable data protection regulations, and we have taken reasonable measures to ensure the security of your data.</p>
 </section>
 <section>
 <h2>6. Data Storage and Retention</h2>
-<ul><li>Local data: your game history is stored permanently on your device. You can clear your history through the App settings.</li><li>Cloud data: leaderboard scores are stored on the Supabase server and retained based on a daily submission limit. Scores exceeding the limit will not be submitted, but this does not affect your local records.</li><li>Data cleanup: when the number of local records exceeds 1,000, the system automatically deletes the oldest records to free up storage space.</li></ul>
+<ul><li>Local data: your game history is stored on your device and is kept until you clear your history in the App or until the number of local records exceeds 1,000.</li><li>Cloud data: leaderboard scores are stored on the Supabase server and are kept until you clear your history or until we delete them during operations. They are not retained based on a daily submission count.</li><li>Data cleanup: when the number of local records exceeds 1,000, the system automatically deletes the oldest records to free up storage space.</li></ul>
 </section>
 <section>
 <h2>7. Your Rights</h2>
 <p>Under applicable data protection laws, you have the following rights:</p>
-<ol><li>Right of access: view your personal data generated in the App at any time.</li><li>Right to rectification: correct inaccurate information (such as a nickname).</li><li>Right to erasure: request deletion of your game score records.</li><li>Right to withdraw consent: you may choose not to submit scores to the leaderboard at any time, and this will not affect your continued use of the App’s core functions.</li><li>Right to object: if you believe that our handling of personal information is inappropriate, you may object to us.</li></ol>
+<ol><li>Right of access: view your personal data generated in the App at any time.</li><li>Right to rectification: correct inaccurate information (such as a nickname).</li><li>Right to erasure: you can delete your local and server-side score records directly in the App via Settings → Privacy &amp; Data → Clear History, or you can contact us to request deletion.</li><li>Right to withdraw consent: you can turn off score upload at any time in Settings → Privacy &amp; Data. Your scores will then be saved only on your device, and this will not affect your continued use of the App’s core functions.</li><li>Right to object: if you believe that our handling of personal information is inappropriate, you may object to us.</li></ol>
 <p>To exercise the above rights, please contact us at <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Data Security</h2>
 <p>We take reasonable technical and organizational measures to protect your personal information, including:</p>
-<ul><li>Using HTTPS to encrypt all network transmission</li><li>Implementing row-level security (RLS) on the server to restrict data access</li><li>Encrypting local data storage</li></ul>
+<ul><li>Using HTTPS to encrypt all network transmission</li><li>Implementing row-level security (RLS) on the server to restrict data access</li><li>Relying on iOS device data protection (such as device passcode and system-level encryption) for local data; the App does not apply additional application-layer encryption</li></ul>
 <p>However, we cannot guarantee absolute security for internet transmission. Please keep your personal information secure.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">These Terms of Service govern your use of this App, including its user-generated content features. By using the App and its global leaderboard, you agree to these Terms.</p>
 <section>
 <h2>1. User-Generated Content (Nicknames)</h2>
-<p>The only user-generated content in this App is the optional public nickname displayed on the global leaderboard.</p>
+<p>The only user-generated content in this App is the public nickname displayed on the global leaderboard. A default nickname in the form “Player_xxxx” is assigned automatically and can be changed in Settings.</p>
 <p>You agree not to use a nickname that contains any of the following:</p>
 <ul><li>Harassment, threats, insults, or personal attacks</li><li>Hate speech, racism, sexism, or discrimination of any kind</li><li>Sexual, obscene, pornographic, or violent content</li><li>Profanity or vulgar words</li><li>Spam, advertising, commercial promotion, URLs, email addresses, or contact information</li><li>Impersonation of another person or organization</li><li>Any content that is illegal or infringes the rights of others</li></ul>
 <p>A nickname must be 1-12 characters long and may contain letters, numbers, underscores, and spaces only.</p>

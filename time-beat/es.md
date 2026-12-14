@@ -16,13 +16,13 @@ Gracias por utilizar esta aplicación (la “App”). Valoramos mucho su privaci
 
 ### 2) Información del dispositivo
 
-- Modelo del dispositivo (por ejemplo, iPhone 15 Pro): se utiliza para analizar el rendimiento en diferentes dispositivos.
+- Tipo de dispositivo (iPhone): se utiliza para analizar el rendimiento en los distintos tipos de dispositivo.
 - Versión del sistema operativo (por ejemplo, iOS 18.0): se utiliza para análisis de compatibilidad y estadísticas.
-- Identificador único del dispositivo: un UUID generado automáticamente por el sistema y almacenado localmente, que se usa para identificar el mismo dispositivo a lo largo de varias sesiones del juego. No se sube al servidor a menos que decida enviar una puntuación a la tabla de clasificación.
+- Identificador único del dispositivo: un UUID generado automáticamente por el sistema y almacenado localmente, que se usa para identificar el mismo dispositivo a lo largo de varias sesiones del juego. Solo se sube cuando la carga de puntuaciones está activada y usted envía una puntuación; se utiliza para identificar su entrada en la clasificación y para aplicar el límite diario de envíos.
 
-### 3) Información que usted proporciona voluntariamente
+### 3) Apodo
 
-- Apodo: opcional, puede completarse al enviar una puntuación a la tabla de clasificación. Si se deja vacío, el sistema mostrará “Anonymous”. Su apodo se envía junto con los datos de la puntuación al servidor de la tabla de clasificación.
+- Apodo: de forma predeterminada se asigna un apodo con el formato «Player_xxxx», que puede cambiar en cualquier momento en los ajustes. El apodo debe tener entre 1 y 12 caracteres y solo puede contener letras, números, guiones bajos y espacios. Cuando la carga de puntuaciones está activada, su apodo se envía junto con los datos de la puntuación al servidor de la tabla de clasificación.
 
 ### 4) Preferencias de la aplicación (solo almacenadas localmente)
 
@@ -37,8 +37,8 @@ Estas configuraciones solo se almacenan en su dispositivo y no se suben a ningú
 
 1. Función principal: calcular y mostrar su desviación temporal y ofrecer comentarios sobre la calificación del juego.
 2. Almacenamiento local: guardar el historial de partidas en su dispositivo mediante Core Data.
-3. Servicio de clasificación: con su consentimiento, enviar resultados del juego (desviación, calificación, apodo, modelo del dispositivo, versión del sistema) al servidor de la clasificación en la nube para que usted y otros puedan consultarlos.
-4. Identificación del dispositivo: usar el UUID local como marcador de identidad para distinguir registros entre dispositivos.
+3. Servicio de clasificación: la carga de puntuaciones está activada de forma predeterminada; los resultados del juego (desviación, calificación, apodo, tipo de dispositivo, versión del sistema) se envían al servidor de la clasificación en la nube para que usted y otros puedan consultarlos. Puede desactivarla en cualquier momento en Ajustes → Privacidad y datos; a partir de entonces, sus puntuaciones solo se guardarán en su dispositivo.
+4. Identificación del dispositivo: el UUID local sirve como identificador de su entrada en la clasificación y para aplicar el límite diario de envíos.
 5. Mejora del producto: analizar estadísticas anónimas para optimizar la experiencia del usuario.
 
 ## 4. Declaración sobre la función de audio
@@ -59,12 +59,12 @@ En la declaración de permisos de la App Store, el permiso de audio declarado po
 
 No venderemos, alquilaremos ni compartiremos su información personal con terceros.
 
-La única excepción es que, si decide enviar una puntuación a la tabla de clasificación, sus datos del juego se transmitirán a nuestro servidor en la nube (Supabase). El proveedor del servidor cumple con la normativa aplicable de protección de datos y hemos tomado medidas razonables para garantizar la seguridad de sus datos.
+La única excepción es la carga de puntuaciones: cuando la carga está activada, sus datos del juego se transmiten a nuestro servidor en la nube (Supabase). Puede desactivar la carga en cualquier momento en Ajustes → Privacidad y datos. El proveedor del servidor cumple con la normativa aplicable de protección de datos y hemos tomado medidas razonables para garantizar la seguridad de sus datos.
 
 ## 6. Almacenamiento y conservación de datos
 
-- Datos locales: su historial de juego se almacena de forma permanente en su dispositivo. Puede borrar el historial desde la configuración de la aplicación.
-- Datos en la nube: las puntuaciones de la tabla de clasificación se almacenan en el servidor de Supabase y se conservan según un límite diario de envíos. Las puntuaciones que superen el límite no se enviarán, pero esto no afectará a sus registros locales.
+- Datos locales: su historial de juego se almacena en su dispositivo y se conserva hasta que borre el historial en la aplicación o hasta que el número de registros locales supere 1.000.
+- Datos en la nube: las puntuaciones de la tabla de clasificación se almacenan en el servidor de Supabase y se conservan hasta que borre el historial o hasta que las eliminemos durante las operaciones. No se conservan según un cupo diario de envíos.
 - Limpieza de datos: cuando el número de registros locales supera 1.000, el sistema elimina automáticamente los registros más antiguos para liberar espacio de almacenamiento.
 
 ## 7. Sus derechos
@@ -73,8 +73,8 @@ De acuerdo con la legislación aplicable de protección de datos, usted tiene lo
 
 1. Derecho de acceso: puede consultar en cualquier momento sus datos personales generados en la App.
 2. Derecho de rectificación: corregir información inexacta (por ejemplo, un apodo).
-3. Derecho de eliminación: solicitar la eliminación de sus registros de puntuación del juego.
-4. Derecho a retirar el consentimiento: puede decidir no enviar puntuaciones a la tabla de clasificación en cualquier momento, y esta decisión no afectará al uso continuado de las funciones principales de la App.
+3. Derecho de eliminación: puede eliminar directamente sus registros de puntuación locales y del servidor en la aplicación mediante Ajustes → Privacidad y datos → Borrar historial, o contactarnos para solicitar su eliminación.
+4. Derecho a retirar el consentimiento: puede desactivar la carga de puntuaciones en cualquier momento en Ajustes → Privacidad y datos. Sus puntuaciones se guardarán entonces solo en su dispositivo, sin que ello afecte al uso continuado de las funciones principales de la aplicación.
 5. Derecho de oposición: si considera que el tratamiento de sus datos personales es inadecuado, puede oponerse.
 
 Para ejercer estos derechos, por favor contáctenos en yufei.cjn@outlook.com.
@@ -85,7 +85,7 @@ Tomamos medidas técnicas y organizativas razonables para proteger su informaci�
 
 - Uso de HTTPS para cifrar todas las transmisiones de red
 - Implementación de seguridad a nivel de fila (RLS) en el servidor para restringir el acceso a los datos
-- Cifrado del almacenamiento local de datos
+- Uso de la protección de datos del dispositivo iOS (como el código de acceso y el cifrado a nivel del sistema) para los datos locales; la aplicación no aplica cifrado adicional a nivel de aplicación
 
 Sin embargo, no podemos garantizar una seguridad absoluta en la transmisión por Internet. Por favor, guarde adecuadamente su información personal.
 
@@ -119,7 +119,7 @@ Estos Términos rigen el uso de esta Aplicación, incluidas sus funciones de con
 
 ## 1. Contenido generado por usuarios (apodos)
 
-El único contenido generado por usuarios en esta Aplicación es el apodo público opcional que se muestra en la clasificación mundial.
+El único contenido generado por usuarios en esta Aplicación es el apodo público que se muestra en la clasificación mundial. De forma predeterminada se asigna automáticamente un apodo con el formato «Player_xxxx», que puede modificarse en los ajustes.
 
 Te comprometes a no usar un apodo que contenga:
 

@@ -16,13 +16,13 @@ Obrigado por usar este aplicativo (o “App”). Valorizamos muito a sua privaci
 
 ### 2) Informações do dispositivo
 
-- Modelo do dispositivo (p. ex., iPhone 15 Pro): usado para analisar o desempenho em diferentes dispositivos.
+- Tipo de dispositivo (iPhone): usado para analisar o desempenho em diferentes tipos de dispositivo.
 - Versão do sistema operacional (p. ex., iOS 18.0): usada para análise de compatibilidade e estatísticas de uso.
-- Identificador exclusivo do dispositivo: um UUID gerado pelo sistema e armazenado localmente, usado para identificar o mesmo dispositivo entre as sessões de jogo. Ele não é enviado ao servidor a menos que você opte por enviar uma pontuação ao ranking.
+- Identificador exclusivo do dispositivo: um UUID gerado pelo sistema e armazenado localmente, usado para identificar o mesmo dispositivo entre as sessões de jogo. Ele só é enviado quando o envio de pontuações está ativado e você envia uma pontuação; nesse caso, é usado para identificar sua entrada no ranking e aplicar o limite diário de envios.
 
-### 3) Informações que você fornece voluntariamente
+### 3) Apelido
 
-- Apelido: opcional; você pode preenchê-lo ao enviar uma pontuação ao ranking. Se ficar em branco, o sistema exibirá “Anonymous”. Seu apelido é enviado junto com os dados da pontuação ao servidor do ranking.
+- Apelido: por padrão, é atribuído um apelido no formato «Player_xxxx», que você pode alterar a qualquer momento nas configurações. O apelido deve ter de 1 a 12 caracteres e pode conter apenas letras, números, sublinhados e espaços. Quando o envio de pontuações está ativado, seu apelido é enviado junto com os dados da pontuação ao servidor do ranking.
 
 ### 4) Preferências do App (armazenadas somente localmente)
 
@@ -37,8 +37,8 @@ Essas configurações são armazenadas somente no seu dispositivo e não são en
 
 1. Funcionalidade principal: calcular e exibir seu desvio de tempo e fornecer feedback de classificação do jogo.
 2. Armazenamento local de dados: salvar seus resultados históricos no dispositivo usando Core Data.
-3. Serviço de ranking: com o seu consentimento, enviar os resultados do jogo (desvio, classificação, apelido, modelo do dispositivo, versão do sistema) ao servidor de ranking na nuvem para consulta sua e de outros jogadores.
-4. Identificação do dispositivo: usar o UUID local como seu marcador de identidade para distinguir registros entre dispositivos.
+3. Serviço de ranking: o envio de pontuações vem ativado por padrão, e os resultados do jogo (desvio, classificação, apelido, tipo de dispositivo, versão do sistema) são enviados ao servidor de ranking na nuvem para consulta sua e de outros jogadores. Você pode desativá-lo a qualquer momento em Configurações → Privacidade e dados; a partir daí, suas pontuações ficam salvas somente no dispositivo.
+4. Identificação do dispositivo: o UUID local serve como identificador da sua entrada no ranking e para aplicar o limite diário de envios.
 5. Melhoria do produto: analisar estatísticas anonimizadas para otimizar a experiência do usuário.
 
 ## 4. Declaração sobre a função de áudio
@@ -59,12 +59,12 @@ Na declaração de permissões da App Store, a permissão de áudio declarada po
 
 Não venderemos, alugaremos nem compartilharemos suas informações pessoais com terceiros.
 
-A única exceção é que, quando você opta por enviar uma pontuação ao ranking, os dados do seu jogo são transmitidos ao nosso servidor na nuvem (Supabase). O provedor do servidor cumpre as regulamentações de proteção de dados aplicáveis, e adotamos medidas razoáveis para garantir a segurança dos seus dados.
+A única exceção é o envio de pontuações: quando o envio está ativado, os dados do seu jogo são transmitidos ao nosso servidor na nuvem (Supabase). Você pode desativar o envio a qualquer momento em Configurações → Privacidade e dados. O provedor do servidor cumpre as regulamentações de proteção de dados aplicáveis, e adotamos medidas razoáveis para garantir a segurança dos seus dados.
 
 ## 6. Armazenamento e retenção de dados
 
-- Dados locais: o histórico de jogos é armazenado permanentemente no seu dispositivo. Você pode limpar o histórico nas configurações do App.
-- Dados na nuvem: as pontuações do ranking são armazenadas no servidor Supabase e retidas com base no limite diário de envios. Pontuações além do limite não são enviadas, mas isso não afeta seus registros locais.
+- Dados locais: o histórico de jogos é armazenado no seu dispositivo e mantido até que você limpe o histórico no App ou até que o número de registros locais ultrapasse 1.000.
+- Dados na nuvem: as pontuações do ranking são armazenadas no servidor Supabase e mantidas até que você limpe o histórico ou até que as excluamos durante as operações. Elas não são mantidas com base em uma cota diária de envios.
 - Limpeza de dados: quando o número de registros locais ultrapassar 1.000, o sistema exclui automaticamente os registros mais antigos para liberar espaço.
 
 ## 7. Seus direitos
@@ -73,8 +73,8 @@ De acordo com as leis de proteção de dados aplicáveis, você tem os seguintes
 
 1. Direito de acesso: visualizar a qualquer momento seus dados pessoais gerados no App.
 2. Direito de retificação: corrigir informações imprecisas (como um apelido).
-3. Direito de exclusão: solicitar a exclusão dos seus registros de pontuação.
-4. Direito de retirar o consentimento: você pode optar por não enviar pontuações ao ranking a qualquer momento, sem que isso afete o uso contínuo das funções principais do App.
+3. Direito de exclusão: você pode excluir diretamente seus registros de pontuação locais e do servidor no App em Configurações → Privacidade e dados → Limpar histórico, ou entrar em contato conosco para solicitar a exclusão.
+4. Direito de retirar o consentimento: você pode desativar o envio de pontuações a qualquer momento em Configurações → Privacidade e dados. Suas pontuações passarão a ser salvas somente no dispositivo, sem afetar o uso contínuo das funções principais do App.
 5. Direito de oposição: se considerar nosso tratamento de informações pessoais inadequado, você pode se opor.
 
 Para exercer os direitos acima, entre em contato conosco pelo e-mail yufei.cjn@outlook.com.
@@ -85,7 +85,7 @@ Adotamos medidas técnicas e organizacionais razoáveis para proteger suas infor
 
 - Usar HTTPS para criptografar toda a transmissão de rede
 - Implementar segurança em nível de linha (RLS) no servidor para restringir o acesso aos dados
-- Criptografar o armazenamento local de dados
+- Dependência da proteção de dados do dispositivo iOS (como código de acesso e criptografia em nível de sistema) para os dados locais; o App não aplica criptografia adicional em nível de aplicação
 
 No entanto, não podemos garantir segurança absoluta nas transmissões pela internet. Mantenha suas informações pessoais protegidas.
 
@@ -119,7 +119,7 @@ Estes Termos de Serviço regem o uso deste App, incluindo seus recursos de conte
 
 ## 1. Conteúdo gerado pelo usuário (apelidos)
 
-O único conteúdo gerado pelo usuário neste App é o apelido público opcional exibido no ranking mundial.
+O único conteúdo gerado pelo usuário neste App é o apelido público exibido no ranking mundial. Por padrão, um apelido no formato «Player_xxxx» é atribuído automaticamente e pode ser alterado nas configurações.
 
 Você concorda em não usar um apelido que contenha qualquer um dos seguintes itens:
 

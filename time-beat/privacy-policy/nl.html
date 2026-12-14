@@ -160,16 +160,16 @@
 <h3>1) Spelprestatiesgegevens</h3>
 <ul><li>Afwijkingstijd: het verschil tussen het moment waarop je op de stopknop tikt en de doeltijd (9,9 seconden) voor elk spel, gemeten tot vier decimalen in seconden, inclusief positieve en negatieve waarden.</li><li>Speltijdstempels: het geregistreerde voltooiingstijdstip van elk spel.</li><li>Beoordelingsinformatie: beoordelingen die worden gegenereerd op basis van je afwijking (Perfect / Master / Expert / Good / Miss) en of je de perfecte afwijkingsdrempel hebt gehaald (Perfect Hit).</li></ul>
 <h3>2) Apparaatinformatie</h3>
-<ul><li>Apparaatmodel (bijv. iPhone 15 Pro): gebruikt om prestaties op verschillende apparaten te analyseren.</li><li>Versie van het besturingssysteem (bijv. iOS 18.0): gebruikt voor compatibiliteitsanalyse en gebruiksstatistieken.</li><li>Unieke apparaatidentificatie: een door het systeem gegenereerde UUID die lokaal wordt opgeslagen, gebruikt om hetzelfde apparaat over spelsessies heen te identificeren. Deze wordt niet naar de server geüpload, tenzij je ervoor kiest een score naar het klassement te sturen.</li></ul>
-<h3>3) Informatie die je vrijwillig verstrekt</h3>
-<ul><li>Bijnaam: optioneel, die je kunt invullen wanneer je een score naar het klassement stuurt. Als je dit leeg laat, toont het systeem „Anonymous”. Je bijnaam wordt samen met de scoregegevens naar de klassementserver gestuurd.</li></ul>
+<ul><li>Apparaattype (iPhone): gebruikt om prestaties op verschillende apparaattypen te analyseren.</li><li>Versie van het besturingssysteem (bijv. iOS 18.0): gebruikt voor compatibiliteitsanalyse en gebruiksstatistieken.</li><li>Unieke apparaatidentificatie: een door het systeem gegenereerde UUID die lokaal wordt opgeslagen, gebruikt om hetzelfde apparaat over spelsessies heen te identificeren. Deze wordt alleen geüpload wanneer het uploaden van scores is ingeschakeld en je een score verstuurt; dan wordt deze gebruikt om je klassementsvermelding te identificeren en de dagelijkse uploadlimiet toe te passen.</li></ul>
+<h3>3) Bijnaam</h3>
+<ul><li>Bijnaam: standaard wordt een bijnaam in de vorm „Player_xxxx” toegewezen, die je op elk moment in de instellingen kunt wijzigen. Een bijnaam moet 1-12 tekens lang zijn en mag alleen letters, cijfers, underscores en spaties bevatten. Wanneer het uploaden van scores is ingeschakeld, wordt je bijnaam samen met de scoregegevens naar de klassementserver gestuurd.</li></ul>
 <h3>4) App-voorkeuren (alleen lokaal opgeslagen)</h3>
 <ul><li>Status van de geluidseffectenschakelaar</li><li>Status van de haptische feedbackschakelaar</li><li>Taalvoorkeur</li><li>Datum van eerste start</li></ul>
 <p>Deze instellingen worden alleen op je apparaat opgeslagen en niet naar een server geüpload.</p>
 </section>
 <section>
 <h2>3. Hoe we je informatie gebruiken</h2>
-<ol><li>Kernfunctionaliteit: je tijdsafwijking berekenen en weergeven en feedback over de spelbeoordeling geven.</li><li>Lokale gegevensopslag: je spelgeschiedenis op je apparaat opslaan met Core Data.</li><li>Klassementsdienst: met jouw toestemming spelresultaten (afwijking, beoordeling, bijnaam, apparaatmodel, systeemversie) naar de cloudklassementserver sturen zodat jij en anderen ze kunnen raadplegen.</li><li>Apparaatidentificatie: de lokale UUID gebruiken als jouw identiteitsmarkering om records tussen apparaten te onderscheiden.</li><li>Productverbetering: geanonimiseerde statistieken analyseren om de gebruikerservaring te optimaliseren.</li></ol>
+<ol><li>Kernfunctionaliteit: je tijdsafwijking berekenen en weergeven en feedback over de spelbeoordeling geven.</li><li>Lokale gegevensopslag: je spelgeschiedenis op je apparaat opslaan met Core Data.</li><li>Klassementsdienst: het uploaden van scores is standaard ingeschakeld, en spelresultaten (afwijking, beoordeling, bijnaam, apparaattype, systeemversie) worden naar de cloudklassementserver gestuurd zodat jij en anderen ze kunnen bekijken. Je kunt dit op elk moment uitschakelen via Instellingen → Privacy en gegevens; daarna worden je scores alleen op je apparaat opgeslagen.</li><li>Apparaatidentificatie: de lokale UUID dient als identificatie voor je klassementsvermelding en om de dagelijkse uploadlimiet toe te passen.</li><li>Productverbetering: geanonimiseerde statistieken analyseren om de gebruikerservaring te optimaliseren.</li></ol>
 </section>
 <section>
 <h2>4. Verklaring over de audiofunctie</h2>
@@ -181,22 +181,22 @@
 <section>
 <h2>5. Delen en openbaar maken van informatie</h2>
 <p>We verkopen, verhuren of delen je persoonsgegevens niet met derden.</p>
-<p>De enige uitzondering is dat wanneer je ervoor kiest een score naar het klassement te sturen, je spelgegevens naar onze cloudserver (Supabase) worden verzonden. De serverprovider voldoet aan de toepasselijke regelgeving voor gegevensbescherming en we hebben redelijke maatregelen genomen om de veiligheid van je gegevens te waarborgen.</p>
+<p>De enige uitzondering is het uploaden van scores: wanneer uploaden is ingeschakeld, worden je spelgegevens naar onze cloudserver (Supabase) verzonden. Je kunt uploaden op elk moment uitschakelen via Instellingen → Privacy en gegevens. De serverprovider voldoet aan de toepasselijke regelgeving voor gegevensbescherming en we hebben redelijke maatregelen genomen om de veiligheid van je gegevens te waarborgen.</p>
 </section>
 <section>
 <h2>6. Gegevensopslag en -bewaring</h2>
-<ul><li>Lokale gegevens: je spelgeschiedenis wordt permanent op je apparaat opgeslagen. Je kunt je geschiedenis wissen via de app-instellingen.</li><li>Cloudgegevens: klassementscores worden opgeslagen op de Supabase-server en bewaard op basis van een dagelijkse uploadlimiet. Scores boven de limiet worden niet verstuurd, maar dit heeft geen invloed op je lokale records.</li><li>Gegevensopschoning: wanneer het aantal lokale records groter is dan 1.000, verwijdert het systeem automatisch de oudste records om opslagruimte vrij te maken.</li></ul>
+<ul><li>Lokale gegevens: je spelgeschiedenis wordt op je apparaat opgeslagen en bewaard totdat je je geschiedenis in de app wist of totdat het aantal lokale records groter is dan 1.000.</li><li>Cloudgegevens: klassementscores worden opgeslagen op de Supabase-server en bewaard totdat je je geschiedenis wist of totdat wij ze tijdens onze werkzaamheden verwijderen. Ze worden niet bewaard op basis van een dagelijkse uploadlimiet.</li><li>Gegevensopschoning: wanneer het aantal lokale records groter is dan 1.000, verwijdert het systeem automatisch de oudste records om opslagruimte vrij te maken.</li></ul>
 </section>
 <section>
 <h2>7. Je rechten</h2>
 <p>Op grond van de toepasselijke wetgeving inzake gegevensbescherming heb je de volgende rechten:</p>
-<ol><li>Recht op inzage: op elk moment je persoonsgegevens bekijken die in de App zijn gegenereerd.</li><li>Recht op rectificatie: onjuiste informatie corrigeren (zoals een bijnaam).</li><li>Recht op verwijdering: verzoeken om verwijdering van je scoregegevens.</li><li>Recht om toestemming in te trekken: je kunt er op elk moment voor kiezen geen scores naar het klassement te sturen, zonder dat dit invloed heeft op je voortgezet gebruik van de kernfuncties van de App.</li><li>Recht van bezwaar: als je van mening bent dat onze verwerking van persoonsgegevens ongepast is, kun je bezwaar maken.</li></ol>
+<ol><li>Recht op inzage: op elk moment je persoonsgegevens bekijken die in de App zijn gegenereerd.</li><li>Recht op rectificatie: onjuiste informatie corrigeren (zoals een bijnaam).</li><li>Recht op verwijdering: je kunt je lokale en servergebonden scorerecords rechtstreeks in de app verwijderen via Instellingen → Privacy en gegevens → Geschiedenis wissen, of contact met ons opnemen om verwijdering te verzoeken.</li><li>Recht om toestemming in te trekken: je kunt het uploaden van scores op elk moment uitschakelen via Instellingen → Privacy en gegevens. Je scores worden dan alleen op je apparaat opgeslagen, zonder dat dit invloed heeft op je voortgezet gebruik van de kernfuncties van de App.</li><li>Recht van bezwaar: als je van mening bent dat onze verwerking van persoonsgegevens ongepast is, kun je bezwaar maken.</li></ol>
 <p>Om de bovenstaande rechten uit te oefenen, neem contact met ons op via <a class="ltr" href="mailto:yufei.cjn@outlook.com">yufei.cjn@outlook.com</a>.</p>
 </section>
 <section>
 <h2>8. Gegevensbeveiliging</h2>
 <p>We nemen redelijke technische en organisatorische maatregelen om je persoonsgegevens te beschermen, waaronder:</p>
-<ul><li>HTTPS gebruiken om alle netwerktransmissie te versleutelen</li><li>Implementatie van beveiliging op rijniveau (RLS) op de server om gegevenstoegang te beperken</li><li>Versleuteling van lokale gegevensopslag</li></ul>
+<ul><li>HTTPS gebruiken om alle netwerktransmissie te versleutelen</li><li>Implementatie van beveiliging op rijniveau (RLS) op de server om gegevenstoegang te beperken</li><li>Vertrouwen op de gegevensbescherming van iOS-apparaten (zoals toegangscode en systeemversleuteling) voor lokale gegevens; de App past geen extra versleuteling op applicatieniveau toe</li></ul>
 <p>We kunnen echter geen absolute veiligheid garanderen voor internettransmissie. Houd je persoonsgegevens veilig.</p>
 </section>
 <section>
@@ -222,7 +222,7 @@
 <p class="lead">Deze Servicevoorwaarden zijn van toepassing op je gebruik van deze App, inclusief de functies voor door gebruikers gegenereerde inhoud. Door de App en het wereldwijde klassement te gebruiken, ga je akkoord met deze Voorwaarden.</p>
 <section>
 <h2>1. Door gebruikers gegenereerde inhoud (bijnamen)</h2>
-<p>De enige door gebruikers gegenereerde inhoud in deze App is de optionele openbare bijnaam die in het wereldwijde klassement wordt weergegeven.</p>
+<p>De enige door gebruikers gegenereerde inhoud in deze App is de openbare bijnaam die in het wereldwijde klassement wordt weergegeven. Standaard wordt automatisch een bijnaam in de vorm „Player_xxxx” toegewezen, die in de instellingen kan worden gewijzigd.</p>
 <p>Je gaat ermee akkoord geen bijnaam te gebruiken die een van de volgende elementen bevat:</p>
 <ul><li>Intimidatie, bedreigingen, beledigingen of persoonlijke aanvallen</li><li>Haatzaaiende uitlatingen, racisme, seksisme of enige vorm van discriminatie</li><li>Seksuele, obscene, pornografische of gewelddadige inhoud</li><li>Vloeken of vulgaire woorden</li><li>Spam, advertenties, commerciële promotie, URL's, e-mailadressen of contactgegevens</li><li>Zich voordoen als een andere persoon of organisatie</li><li>Inhoud die onwettig is of de rechten van anderen schendt</li></ul>
 <p>Een bijnaam moet 1-12 tekens lang zijn en mag alleen letters, cijfers, underscores en spaties bevatten.</p>
